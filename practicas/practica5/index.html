@@ -1,0 +1,83 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Weather App - Clima Actual</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <!-- Loading Spinner -->
+    <div id="loading-spinner" class="spinner-container">
+        <div class="spinner"></div>
+        <p class="loading-text">Obteniendo tu ubicación...</p>
+    </div>
+<a href="../../index.html" class="btn-home">Inicio</a>
+
+    <!-- Main Container -->
+    <div class="container">
+        <!-- Header -->
+        <header class="header">
+            <h1>Weather App</h1>
+            <p>Tu clima actual</p>
+        </header>
+
+        <!-- Error Message -->
+        <div id="error-message" class="error-message hidden">
+            <span id="error-text"></span>
+        </div>
+
+        <!-- Location Controls (shown when geolocation is denied) -->
+        <div id="location-controls" class="location-controls hidden">
+            <div class="search-container">
+                <input type="text" id="city-input" class="form-control" placeholder="Ingresa el nombre de una ciudad">
+                <button id="search-btn" class="btn btn--primary">Buscar</button>
+            </div>
+            <button id="geolocation-btn" class="btn btn--outline">
+                📍 Usar mi ubicación
+            </button>
+        </div>
+
+        <!-- Weather Card -->
+        <div id="weather-card" class="weather-card hidden">
+            <div class="weather-header">
+                <div class="weather-icon" id="weather-icon">☀️</div>
+                <div class="weather-location">
+                    <h2 id="city-name"></h2>
+                    <p id="country-name"></p>
+                </div>
+            </div>
+            
+            <div class="weather-main">
+                <div class="temperature">
+                    <span id="temperature">--</span>°C
+                </div>
+                <div class="weather-description" id="weather-description"></div>
+            </div>
+
+            <div class="weather-details">
+                <div class="detail-item">
+                    <span class="detail-label">Sensación térmica</span>
+                    <span class="detail-value" id="feels-like">--°C</span>
+                </div>
+                <div class="detail-item">
+                    <span class="detail-label">Humedad</span>
+                    <span class="detail-value" id="humidity">--%</span>
+                </div>
+                <div class="detail-item">
+                    <span class="detail-label">Viento</span>
+                    <span class="detail-value" id="wind-speed">-- km/h</span>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Rain Animation Container -->
+    <div id="rain-container" class="rain-container"></div>
+
+    <!-- Snow Animation Container -->
+    <div id="snow-container" class="snow-container"></div>
+
+    <script src="app.js"></script>
+</body>
+</html>

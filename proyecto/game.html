@@ -1,0 +1,40 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>Juego Dinosaurio - Endless Runner</title>
+<link rel="stylesheet" href="game.css" />
+</head>
+<body>
+<a href="../index.html" class="btn-home">Inicio</a>
+
+<div id="game-container">
+  <h1>Juego kung fuuuu PANDAAAAAA</h1>
+  <canvas id="gameCanvas" width="900" height="300" aria-label="Canvas del juego dinosaurio" role="img"></canvas>
+  <div>
+    <span id="score">Puntaje: 0</span>
+    <span id="max-score">Máximo Puntaje: 0</span>
+    <span id="level">Nivel: 1</span>
+    <button id="pauseBtn" aria-label="Pausar o reanudar juego">Pausar</button>
+  </div>
+  <div id="game-over" role="alert">
+    <p>Game Over</p>
+    <button id="restartBtn" aria-label="Reiniciar juego">Reiniciar</button>
+  </div>
+
+  <div id="save-score" style="display:none;">
+    <label for="playerName">Ingresa tu nombre:</label>
+    <input type="text" id="playerName" maxlength="15" />
+    <button id="saveScoreBtn">Guardar Puntaje</button>
+    <p id="saveMessage" style="color:green; display:none;">¡Puntaje guardado!</p>
+  </div>
+</div>
+
+<script src="api.js"></script>
+<script src="game.js"></script>
+</body>
+</html>
+
+
+

@@ -1,0 +1,125 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>Leaderboard - Mejores Puntajes</title>
+<style>
+  body { font-family: Arial, sans-serif; padding: 20px; }
+  table { width: 100%; border-collapse: collapse; margin-top: 20px;}
+  th, td { padding: 10px; border: 1px solid #999; text-align: center; }
+  th { background-color: #00796b; color: white; }
+.btn-home {
+  position: fixed;
+  top: 20px;
+  left: 20px;
+  z-index: 1000;
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  background: linear-gradient(135deg, #26a69a, #00796b);
+  color: white;
+  padding: 12px 16px;
+  border-radius: 30px;
+  text-decoration: none;
+  font-weight: 700;
+  font-size: 14px;
+  box-shadow: 0 4px 15px rgba(38, 166, 154, 0.4);
+  transition: all 0.3s ease;
+  letter-spacing: 0.5px;
+  font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+}
+
+.btn-home:hover {
+  background: linear-gradient(135deg, #004d40, #00796b);
+  box-shadow: 0 6px 20px rgba(0, 77, 64, 0.6);
+  transform: translateY(-2px);
+  text-shadow: 0 1px 3px rgba(0,0,0,0.3);
+}
+
+.btn-home:active {
+  transform: translateY(0);
+  box-shadow: 0 2px 12px rgba(0, 77, 64, 0.4);
+}
+
+.btn-home::before {
+  content: "🏠";
+  font-size: 16px;
+}
+
+/* Versión responsive */
+@media (max-width: 768px) {
+  .btn-home {
+    top: 15px;
+    left: 15px;
+    padding: 10px 14px;
+    font-size: 12px;
+  }
+}
+
+</style>
+</head>
+<body>
+<a href="../index.html" class="btn-home">Inicio</a>
+
+<h1>Leaderboard - Mejores Puntajes</h1>
+
+<table>
+<thead>
+<tr><th>#</th><th>Nombre</th><th>Puntaje</th><th>Nivel</th></tr>
+</thead>
+<tbody id="scoresTableBody">
+<tr><td colspan="4">Cargando...</td></tr>
+</tbody>
+</table>
+
+<script>
+const apiUrl = 'http://localhost:3000/scores'; // Cambiar en producción
+
+async function fetchScores() {
+  try {
+    const response = await fetch(apiUrl);
+    const scores = await response.json();
+    const tbody = document.getElementById('scoresTableBody');
+    tbody.innerHTML = '';
+
+    scores.forEach((score, i) => {
+      const tr = document.createElement('tr');
+      tr.innerHTML = `
+        <td>${i + 1}</td>
+        <td>${score.name}</td>
+        <td>${score.score}</td>
+        <td>${score.level}</td>
+      `;
+      tbody.appendChild(tr);
+    });
+
+  } catch (e) {
+    const localScores = JSON.parse(localStorage.getItem('localScores') || '[]');
+    const tbody = document.getElementById('scoresTableBody');
+    tbody.innerHTML = '';
+
+    if(localScores.length === 0) {
+      tbody.innerHTML = '<tr><td colspan="4">No hay puntuaciones guardadas.</td></tr>';
+      return;
+    }
+
+    localScores.sort((a,b) => b.score - a.score);
+    localScores.slice(0,10).forEach((score, i) => {
+      const tr = document.createElement('tr');
+      tr.innerHTML = `
+        <td>${i + 1}</td>
+        <td>${score.name}</td>
+        <td>${score.score}</td>
+        <td>${score.level}</td>
+      `;
+      tbody.appendChild(tr);
+    });
+  }
+}
+
+fetchScores();
+</script>
+
+</body>
+</html>
